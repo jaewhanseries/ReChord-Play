@@ -50,6 +50,18 @@ func getBool(key string, fallback bool) bool {
 	return parsed
 }
 
+func getURL(key string, fallback string) string {
+	val := strings.TrimSpace(os.Getenv(key))
+	if val == "" {
+		val = fallback
+	}
+	u, err := url.Parse(val)
+	if err != nil || (u.Scheme != "http" && u.Scheme != "https") || u.Host == "" {
+		return fallback
+	}
+	return val
+}
+
 func getOrigin(key string) string {
 	val := strings.TrimRight(strings.TrimSpace(os.Getenv(key)), "/")
 	if val == "" {
@@ -97,6 +109,9 @@ var (
 	TrustProxy           = getBool("JAM_TRUST_PROXY", false)
 	PublicOrigin         = getOrigin("JAM_PUBLIC_ORIGIN")
 	Port                 = getInt("PORT", 8000)
+	// Where the invite page's "Download it here" link points. Defaults to
+	// this fork's latest GitHub release; set JAM_DOWNLOAD_URL to override.
+	DownloadURL          = getURL("JAM_DOWNLOAD_URL", "https://github.com/jaewhanseries/ReChord-Play/releases/latest")
 )
 
 // Open-app heartbeats. The interval is handed back on every ping, so it can be

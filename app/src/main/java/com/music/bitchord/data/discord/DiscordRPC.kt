@@ -2,6 +2,7 @@ package com.music.bitchord.data.discord
 
 import android.content.Context
 import com.music.bitchord.R
+import com.music.bitchord.data.SourceLinks
 import com.music.bitchord.data.model.Song
 import com.music.bitchord.data.model.artworkAt
 import com.my.kizzy.rpc.KizzyRPC
@@ -158,7 +159,8 @@ class DiscordRPC(
             .removeSuffix(" Dev")
 
     companion object {
-        const val PROJECT_URL = "https://github.com/dabestakoh/ReChord"
+        /** This build's own repository, from [com.music.bitchord.data.SourceLinks]. */
+        val PROJECT_URL: String get() = SourceLinks.repoUrl
 
         const val DEFAULT_BUTTON_1 = "Listen on YouTube Music"
         const val DEFAULT_BUTTON_2 = "Visit ReChord"

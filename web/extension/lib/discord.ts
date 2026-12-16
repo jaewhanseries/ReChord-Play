@@ -1,7 +1,10 @@
 import type { DiscordNowPlaying, DiscordPresenceOptions, DiscordState } from '@bitchord/shared/bridge';
+import { sourceRepoUrl } from '@bitchord/shared';
 import { installDiscordFetchRule } from './rules';
 
 declare const __DISCORD_PRESENCE__: boolean;
+/** Injected by wxt.config.ts; empty when BITCHORD_SOURCE_REPO_URL is unset. */
+declare const __SOURCE_REPO_URL__: string;
 
 /**
  * Discord rich presence (prompt §7.2), behind the DISCORD_PRESENCE build flag.
@@ -30,7 +33,7 @@ declare const __DISCORD_PRESENCE__: boolean;
 export const APPLICATION_ID = '1581905664471732328';
 const GATEWAY = 'wss://gateway.discord.gg/?v=9&encoding=json';
 const API = 'https://discord.com/api/v9';
-const PROJECT_URL = 'https://github.com/dabestakoh/ReChord';
+const PROJECT_URL = sourceRepoUrl(__SOURCE_REPO_URL__);
 const DEFAULT_BUTTON_1 = 'Listen on YouTube Music';
 const DEFAULT_BUTTON_2 = 'Visit ReChord';
 const APP_NAME = 'ReChord';

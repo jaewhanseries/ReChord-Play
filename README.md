@@ -1,10 +1,10 @@
 <div align="center">
   <img src="docs/screenshots/rechord-banner.jpg" alt="ReChord" width="880" />
   <p>
-    <a href="https://github.com/dabestakoh/ReChord/releases"><img src="https://img.shields.io/github/v/release/dabestakoh/ReChord?style=flat-square&color=8B5CF6" alt="Latest Release" /></a>
+    <a href="https://github.com/jaewhanseries/ReChord-Play/releases"><img src="https://img.shields.io/github/v/release/jaewhanseries/ReChord-Play?style=flat-square&color=8B5CF6" alt="Latest Release" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-F43F5E?style=flat-square" alt="License GPL-3.0" /></a>
     <img src="https://img.shields.io/badge/Android-8.0%2B%20(API%2026)-1F2937?style=flat-square" alt="Android 8.0+" />
-    <a href="https://github.com/dabestakoh/ReChord/actions/workflows/preview-apk.yml"><img src="https://img.shields.io/badge/Preview-Develop%20APK-374151?style=flat-square" alt="Develop Preview APK" /></a>
+    <a href="https://github.com/jaewhanseries/ReChord-Play/actions/workflows/preview-apk.yml"><img src="https://img.shields.io/badge/Preview-Develop%20APK-374151?style=flat-square" alt="Develop Preview APK" /></a>
   </p>
   <p>
     <a href="#highlights">Highlights</a> · <a href="#download">Download</a> · <a href="#credits">Credits</a> · <a href="#license">License</a> · <a href="#build-from-source">Build</a> · <a href="#support">Support</a>
@@ -13,6 +13,8 @@
 
 > [!IMPORTANT]
 > **Built on [BitChord](https://github.com/kushagrasinghx/BitChord).** ReChord is a free, open-source fork of **BitChord** by [**Kushagra Singh (`@kushagrasinghx`)**](https://github.com/kushagrasinghx) and [contributors](MAINTAINERS.md). BitChord is the foundation of everything in ReChord; all core architecture and original credit belong to the upstream creator and contributors. Maintained in 2026 by [@dabestakoh](https://github.com/dabestakoh) with audiophile audio, local Hi-Res tools, Now Playing skins, and DAP/car layouts.
+>
+> **This repository ([`jaewhanseries/ReChord-Play`](https://github.com/jaewhanseries/ReChord-Play))** is a community fork of [ReChord](https://github.com/dabestakoh/ReChord) with its own releases and corresponding source.
 
 ## Screenshots
 
@@ -68,7 +70,7 @@ Built on upstream **[BitChord](docs/UPSTREAM-SYNC-POLICY.md)** (YouTube Music, s
 
 ## Download
 
-Get signed APKs from [Releases](https://github.com/dabestakoh/ReChord/releases) or testing builds from [Develop Preview](https://github.com/dabestakoh/ReChord/actions/workflows/preview-apk.yml).
+Get signed APKs from [Releases](https://github.com/jaewhanseries/ReChord-Play/releases) or testing builds from [Develop Preview](https://github.com/jaewhanseries/ReChord-Play/actions/workflows/preview-apk.yml).
 
 | Build | Package | Notes |
 | --- | --- | --- |
@@ -97,13 +99,11 @@ Requires Android Studio, Android SDK, NDK 27, and JDK 17 ([CONTRIBUTING.md](CONT
 
 Licensed as a whole under **GNU General Public License v3.0 (GPL-3.0)** — see [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
-- **Derivative Work:** Modified from [BitChord](https://github.com/kushagrasinghx/BitChord) (© BitChord / Kushagra Singh & contributors); ReChord changes © 2026 [@dabestakoh](https://github.com/dabestakoh) & contributors.
+- **Derivative Work:** Modified from [BitChord](https://github.com/kushagrasinghx/BitChord) (© BitChord / Kushagra Singh & contributors); ReChord changes © 2026 [@dabestakoh](https://github.com/dabestakoh) & contributors; fork changes © 2026 [@jaewhanseries](https://github.com/jaewhanseries) & contributors.
 - **Copyleft:** Free to use, study, share, and modify under GPL-3.0 while preserving credits, marking changes, and sharing Corresponding Source under GPL-3.0.
 - **No Warranty:** Provided **"as is"**, without warranty of any kind.
 - **Independence:** Not affiliated with YouTube, Google, Spotify, Apple, Qobuz, or any music service. Hosts no copyrighted media; users are responsible for local laws and service terms.
 
 ## Support
 
-ReChord is free and open-source forever — please also consider starring or supporting upstream **[BitChord](https://github.com/kushagrasinghx/BitChord#support)**. To support ReChord's ongoing updates and test hardware:
-
-<a href="https://buymeacoffee.com/dabestakoh"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Support%20ReChord-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=000000" alt="Buy Me a Coffee" /></a>
+ReChord is free and open-source forever — please also consider starring or supporting upstream **[BitChord](https://github.com/kushagrasinghx/BitChord#support)** and the original **[ReChord](https://github.com/dabestakoh/ReChord)** project. This fork lives at **[jaewhanseries/ReChord-Play](https://github.com/jaewhanseries/ReChord-Play)**.

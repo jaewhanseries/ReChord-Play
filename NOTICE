@@ -18,6 +18,12 @@ upstream Android TV module by Nithyanantha). ReChord's modifications are
 maintained in 2026 by @dabestakoh and contributors and are distributed under
 the same GNU GPL-3.0 license.
 
+This repository (https://github.com/jaewhanseries/ReChord-Play) is a fork of
+ReChord. Modifications made in this fork are maintained in 2026 by
+@jaewhanseries and contributors and are distributed under the same GNU GPL-3.0
+license. Corresponding source for builds of this fork is this repository at
+the release's tagged commit.
+
 ================================================================================
 Mochy Music — GNU GPL-3.0 (Design Inspiration)
 ================================================================================

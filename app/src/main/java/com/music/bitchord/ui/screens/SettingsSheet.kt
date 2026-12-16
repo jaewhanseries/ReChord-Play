@@ -615,7 +615,6 @@ fun SettingsScreen(
                     }
                 }
             }
-            SupportDeveloperGroup(search)
         }
 
         // Its own group rather than rows bolted onto the two above, because a
@@ -3893,10 +3892,8 @@ private fun SettingsCategoryList(localOnly: Boolean = false, onOpen: (SettingsCa
     }
 }
 
-private const val SUPPORT_DEVELOPER_URL = "https://buymeacoffee.com/dabestakoh"
-private const val REPO_URL = "https://github.com/dabestakoh/ReChord"
-private const val LICENSE_URL = "$REPO_URL/blob/main/LICENSE"
-private const val NOTICE_URL = "$REPO_URL/blob/main/NOTICE"
+private val REPO_URL: String get() = com.music.bitchord.data.SourceLinks.repoUrl
+private val LICENSE_URL: String get() = com.music.bitchord.data.SourceLinks.licenseUrl
 
 @Composable
 private fun SettingsColophon(version: String, onOpenCredits: () -> Unit) {
@@ -3941,22 +3938,6 @@ private fun CreditsSearchGroup(search: SettingsSearch, onOpenSection: (SettingsC
                 icon = SfIcons.Groups,
                 title = creditsTitle,
                 onClick = { onOpenSection(SettingsCategory.CREDITS) },
-            )
-        }
-    }
-}
-
-@Composable
-private fun SupportDeveloperGroup(search: SettingsSearch) {
-    val uriHandler = LocalUriHandler.current
-    SearchableSettingsGroup(search) {
-        val title = stringResource(R.string.support_developer)
-        row(title, "support", "developer", "coffee", "buy me a coffee", "donate", "tip") {
-            SettingsRow(
-                icon = SfIcons.Heart,
-                title = title,
-                subtitle = stringResource(R.string.support_developer_subtitle),
-                onClick = { runCatching { uriHandler.openUri(SUPPORT_DEVELOPER_URL) } },
             )
         }
     }

@@ -1,5 +1,12 @@
+import { androidReleaseUrl, sourceRepoUrl } from '@bitchord/shared';
+
+/** The repository this web build's links point at (see shared/src/project.ts). */
+const repoUrl = sourceRepoUrl(import.meta.env.VITE_SOURCE_REPO_URL);
+
 /** Build-time configuration, from Vite's `VITE_*` environment variables. */
 export const config = {
+  /** This build's own repository; Settings/Extension/About links derive from it. */
+  sourceRepoUrl: repoUrl,
   /** Pinned in development by the manifest `key` (web/extension/wxt.config.ts). */
   chromiumExtensionId: import.meta.env.VITE_EXTENSION_ID_CHROMIUM || DEV_EXTENSION_ID,
   /** The extension packages (web/extension: `pnpm package` copies them into public/downloads). */
@@ -7,7 +14,7 @@ export const config = {
   extensionFirefoxUrl: import.meta.env.VITE_EXTENSION_FIREFOX_URL || '/downloads/bitchord-extension-firefox.zip',
   /** The version the zips above hold, for the "update available" notice. */
   extensionManifestUrl: import.meta.env.VITE_EXTENSION_MANIFEST_URL || '/downloads/extension.json',
-  androidAppUrl: import.meta.env.VITE_ANDROID_APP_URL || 'https://github.com/dabestakoh/ReChord/releases/latest',
+  androidAppUrl: import.meta.env.VITE_ANDROID_APP_URL || androidReleaseUrl(repoUrl),
   /** ReChord's Listen Together server. vite.config.ts refuses a production build without it. */
   partyServerUrl: import.meta.env.VITE_PARTY_SERVER_URL ?? '',
 } as const;

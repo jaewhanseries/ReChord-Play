@@ -1217,6 +1217,7 @@ fun TvAboutDialog(onDismiss: () -> Unit) {
                     TvListRow(title = "BitChord", value = "Kushagra Singh", enabled = false, onClick = {})
                     TvListRow(title = "TV App", value = "Nithyanantha", enabled = false, onClick = {})
                     TvListRow(title = "ReChord", value = "@dabestakoh", enabled = false, onClick = {})
+                    TvListRow(title = "Fork", value = "@jaewhanseries", enabled = false, onClick = {})
                 }
                 Spacer(modifier = Modifier.height(10.dp))
                 Text(

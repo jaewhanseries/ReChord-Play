@@ -633,6 +633,7 @@ type invitePageData struct {
 	CurrentSongArtist string
 	MemberCount       int
 	IsActive          bool
+	DownloadURL       string
 }
 
 var inviteTemplate = template.Must(template.New("invite").Parse(`<!DOCTYPE html>
@@ -786,7 +787,7 @@ var inviteTemplate = template.Must(template.New("invite").Parse(`<!DOCTYPE html>
             <a id="joinBtn" href="{{.IntentURI}}" class="btn">Join Party in BitChord</a>
             <p class="footer-note">
                 Didn’t open automatically? Tap the button above.<br>
-                Don't have BitChord yet? <a href="https://github.com/kushagrasinghx/BitChord/releases" target="_blank" rel="noopener">Download it here</a>.
+                Don't have ReChord yet? <a href="{{.DownloadURL}}" target="_blank" rel="noopener">Download it here</a>.
             </p>
             <script>
                 var intentUri = {{.IntentURI}};
@@ -847,8 +848,9 @@ func handleInviteLanding(w http.ResponseWriter, r *http.Request) {
 	if len(code) != codes.CodeLength {
 		w.WriteHeader(http.StatusBadRequest)
 		_ = inviteTemplate.Execute(w, invitePageData{
-			Code:     html.EscapeString(r.PathValue("code")),
-			IsActive: false,
+			Code:        html.EscapeString(r.PathValue("code")),
+			IsActive:    false,
+			DownloadURL: config.DownloadURL,
 		})
 		return
 	}
@@ -857,8 +859,9 @@ func handleInviteLanding(w http.ResponseWriter, r *http.Request) {
 	if p == nil {
 		w.WriteHeader(http.StatusNotFound)
 		_ = inviteTemplate.Execute(w, invitePageData{
-			Code:     code,
-			IsActive: false,
+			Code:        code,
+			IsActive:    false,
+			DownloadURL: config.DownloadURL,
 		})
 		return
 	}
@@ -887,6 +890,7 @@ func handleInviteLanding(w http.ResponseWriter, r *http.Request) {
 		CurrentSongArtist: currentSongArtist,
 		MemberCount:       memberCount,
 		IsActive:          true,
+		DownloadURL:       config.DownloadURL,
 	})
 }
 

@@ -21,10 +21,13 @@ import java.io.File
 import java.security.MessageDigest
 
 /**
- * BitChord ships as a sideloaded APK off GitHub Releases rather than through
+ * ReChord ships as a sideloaded APK off GitHub Releases rather than through
  * a store, so there's nothing to push an update notice on its own — this
  * polls the repo's "latest release" once per launch and compares its tag
  * against the running build.
+ *
+ * The repository polled is this build's own, from [SourceLinks], so a fork's
+ * builds update from the fork's releases rather than the upstream project's.
  *
  * The update itself is also handled here: the release's `.apk` asset is
  * downloaded into the app's cache and handed to the system package installer,
@@ -53,9 +56,6 @@ object AppUpdateChecker {
 
     private const val CACHE_SUBDIR = "updates"
 
-    private const val LATEST_RELEASE_URL =
-        "https://api.github.com/repos/dabestakoh/ReChord/releases/latest"
-
     private val json = Json { ignoreUnknownKeys = true }
 
     private val _available = MutableStateFlow<UpdateInfo?>(null)
@@ -78,7 +78,10 @@ object AppUpdateChecker {
 
     suspend fun check() = withContext(Dispatchers.IO) {
         runCatching {
-            val request = Request.Builder().url(LATEST_RELEASE_URL).build()
+            // No pollable GitHub repository configured (see SourceLinks): stay
+            // quiet rather than asking a repository that is not this build's.
+            val latestReleaseUrl = SourceLinks.latestReleaseApiUrl ?: return@runCatching
+            val request = Request.Builder().url(latestReleaseUrl).build()
             val body = Http.client.newCall(request).execute().use { response ->
                 if (!response.isSuccessful) null else response.body?.string()
             } ?: return@runCatching

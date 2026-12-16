@@ -3,6 +3,7 @@ package com.music.bitchord.ui.screens
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
+import com.music.bitchord.data.SourceLinks
 
 private data class CreditEntry(
     val title: String,
@@ -17,14 +18,14 @@ private val FOUNDATION_CREDITS = listOf(
     CreditEntry(
         title = "BitChord",
         license = "GPL-3.0",
-        description = "Built on BitChord by Kushagra Singh (@kushagrasinghx) and contributors, including the upstream Android TV module by Nithyanantha. ReChord is a modified derivative work maintained in 2026 by @dabestakoh and contributors under GNU GPL-3.0.",
+        description = "Built on BitChord by Kushagra Singh (@kushagrasinghx) and contributors, including the upstream Android TV module by Nithyanantha. ReChord is a modified derivative work maintained in 2026 by @dabestakoh and contributors under GNU GPL-3.0, with fork changes by @jaewhanseries and contributors.",
         url = "https://github.com/kushagrasinghx/BitChord",
     ),
     CreditEntry(
-        title = "Upstream Contributors (MAINTAINERS)",
+        title = "ReChord Maintainers & Contributors",
         license = null,
-        description = "Full list of upstream BitChord maintainers and contributors.",
-        url = "https://github.com/dabestakoh/ReChord/blob/main/MAINTAINERS.md",
+        description = "Maintainers of this ReChord fork and contributors to ReChord and upstream BitChord.",
+        url = SourceLinks.maintainersUrl,
     ),
     CreditEntry(
         title = "Support BitChord",
@@ -143,20 +144,20 @@ private val LICENSE_AND_SOURCE_CREDITS = listOf(
     CreditEntry(
         title = "ReChord Source Code",
         license = "GPL-3.0",
-        description = "Complete Corresponding Source freely available on GitHub.",
-        url = "https://github.com/dabestakoh/ReChord",
+        description = "Complete Corresponding Source for this build, freely available on GitHub.",
+        url = SourceLinks.repoUrl,
     ),
     CreditEntry(
         title = "GNU General Public License v3.0",
         license = null,
         description = "Read the full GPL-3.0 license text.",
-        url = "https://github.com/dabestakoh/ReChord/blob/main/LICENSE",
+        url = SourceLinks.licenseUrl,
     ),
     CreditEntry(
         title = "Full NOTICE File",
         license = null,
         description = "Detailed third-party copyright and license notices.",
-        url = "https://github.com/dabestakoh/ReChord/blob/main/NOTICE",
+        url = SourceLinks.noticeUrl,
     ),
 )
 

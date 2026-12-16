@@ -8,6 +8,7 @@ on:
       - 'feat/**'
       - 'feature/**'
       - 'fix/**'
+      - 'arena/**'
   pull_request:
     branches:
       - main
@@ -68,3 +69,52 @@ jobs:
             sharedUi/build/reports/tests/
             app/build/reports/tests/
           if-no-files-found: ignore
+
+  web:
+    name: Web Typecheck & Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Enable corepack
+        run: corepack enable
+
+      - name: Install dependencies
+        working-directory: web
+        run: corepack pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        working-directory: web
+        run: corepack pnpm -r typecheck
+
+      - name: Run tests
+        working-directory: web
+        run: corepack pnpm -r test
+
+  backend:
+    name: Listen Together Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: backend/go.mod
+          cache-dependency-path: backend/go.sum
+
+      - name: Vet
+        run: go vet ./...
+
+      - name: Test
+        run: go test ./...

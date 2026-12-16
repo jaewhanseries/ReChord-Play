@@ -106,3 +106,21 @@ func TestIsAllowedOrigin(t *testing.T) {
 		t.Errorf("empty origin allowed")
 	}
 }
+
+func TestGetURL(t *testing.T) {
+	const fallback = "https://github.com/jaewhanseries/ReChord-Play/releases/latest"
+	t.Setenv("BITCHORD_TEST_URL", "")
+	if got := getURL("BITCHORD_TEST_URL", fallback); got != fallback {
+		t.Errorf("unset = %q, want fallback", got)
+	}
+	t.Setenv("BITCHORD_TEST_URL", "https://example.com/download")
+	if got := getURL("BITCHORD_TEST_URL", fallback); got != "https://example.com/download" {
+		t.Errorf("got %q, want explicit URL", got)
+	}
+	for _, bad := range []string{"javascript:alert(1)", "example.com/download", "ftp://example.com/x"} {
+		t.Setenv("BITCHORD_TEST_URL", bad)
+		if got := getURL("BITCHORD_TEST_URL", fallback); got != fallback {
+			t.Errorf("malformed %q = %q, want fallback", bad, got)
+		}
+	}
+}

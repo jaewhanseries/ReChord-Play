@@ -23,6 +23,9 @@ export default defineConfig({
       // Checked against every sender at runtime (entrypoints/background.ts).
       __SITE_ORIGINS__: JSON.stringify(SITE_ORIGINS),
       __DISCORD_PRESENCE__: JSON.stringify(DISCORD_PRESENCE),
+      // This build's repository, for the Discord "Visit ReChord" button
+      // (lib/discord.ts). See web/shared/src/project.ts.
+      __SOURCE_REPO_URL__: JSON.stringify(process.env.BITCHORD_SOURCE_REPO_URL ?? ''),
     },
   }),
   manifest: ({ browser }) => ({

@@ -43,6 +43,20 @@ val listenTogetherServer: String = (
         ?: "https://bitchord-listen-together.onrender.com"
     ).trim().trimEnd('/')
 
+/*
+ * The public repository this build publishes its releases and source from.
+ * Every outbound link to the project itself (the in-app updater, the Settings
+ * colophon, the Credits screen, the Discord button) derives from it via
+ * SourceLinks, so renaming or re-hosting the fork is one property here instead
+ * of a code edit. A `SOURCE_REPO_URL` line in local.properties (or the
+ * environment) overrides the default.
+ */
+val sourceRepoUrl: String = (
+    localProps.getProperty("SOURCE_REPO_URL")?.takeIf { it.isNotBlank() }
+        ?: System.getenv("SOURCE_REPO_URL")?.takeIf { it.isNotBlank() }
+        ?: "https://github.com/jaewhanseries/ReChord-Play"
+    ).trim().trimEnd('/')
+
 // See the root build.gradle.kts: one version for the phone and its watch app.
 val betaSuffix = rootProject.extra["bitchordBetaSuffix"] as String
 
@@ -80,6 +94,8 @@ android {
         // Set by the Preview CI to the run number so a tester can tell builds
         // apart; empty for every other build. Not part of versionName.
         buildConfigField("String", "BUILD_NUMBER", "\"${providers.gradleProperty("bitchord.buildNumber").orNull.orEmpty().filter { it.isDigit() }}\"")
+        // Where this build's own releases and source live. See SourceLinks.
+        buildConfigField("String", "SOURCE_REPO_URL", "\"${sourceRepoUrl.replace("\\", "\\\\").replace("\"", "\\\"")}\"")
     }
 
     splits {

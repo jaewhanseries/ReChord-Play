@@ -61,8 +61,10 @@ Then open `http://localhost:5173/extension`. It shows "Installed", with the vers
 |---|---|---|
 | `BITCHORD_SITE_ORIGINS` | extension build | `https://bitchord.in,https://bitchord-8bw.pages.dev,http://localhost:5173` (store builds leave out localhost). Comma-separated origins the extension serves; replaces the default |
 | `BITCHORD_STORE_BUILD=1` | extension build | Leaves out the dev `key` for a Chrome Web Store upload |
+| `BITCHORD_SOURCE_REPO_URL` | extension build | `https://github.com/jaewhanseries/ReChord-Play`. The repository the Discord "Visit ReChord" button links to |
+| `VITE_SOURCE_REPO_URL` | app (`app/.env.local`) | `https://github.com/jaewhanseries/ReChord-Play`. The repository the site's download and source links point at |
 | `VITE_EXTENSION_ID_CHROMIUM` | app (`app/.env.local`) | The pinned dev id. Set it for a store-built extension |
-| `VITE_ANDROID_APP_URL` | app | The GitHub releases page |
+| `VITE_ANDROID_APP_URL` | app | This repository's latest GitHub release (`shared/src/project.ts`) |
 | `VITE_PARTY_SERVER_URL` | app (`app/.env.local`, Pages env) | None. The Listen Together server; `vite build` fails without it |
 
 ## Deploy (Cloudflare Pages)
